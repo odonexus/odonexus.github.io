@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>End User License Agreement — Odoo DevKit</title>
+    <meta name="description" content="The Developer EULA that governs use of Odoo DevKit, licensed by OdoNexus.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://odonexus.github.io/odoo-devkit/license.html">
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/brand.css">
+
+    <style>
+        :root { --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--night); color: var(--paper); font-family: "Schibsted Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.65; }
+        a { color: var(--glow); }
+        code { font-family: var(--mono); font-size: 0.92em; color: var(--glow); background: rgba(245, 185, 59, 0.1); padding: 1px 6px; border-radius: 5px; }
+        :focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
+        main { max-width: 820px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) clamp(16px, 4vw, 28px) 96px; }
+        .doc-meta { font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+        h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem); line-height: 1.04; letter-spacing: -0.045em; font-weight: 800; margin: 0 0 20px; text-wrap: balance; }
+        .lede { color: var(--soft); font-size: 17px; margin: 0 0 32px; }
+        .notice { border-radius: 18px; background: var(--tint); color: var(--ink); padding: 22px 26px; margin-bottom: 48px; }
+        .notice p { margin: 0; color: var(--body-ink); }
+        .notice b, .notice strong { color: var(--ink); }
+        .notice a { color: var(--deep); }
+        .notice code { color: var(--ink); background: rgba(0, 0, 0, .07); }
+        h2 { font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; margin: 56px 0 14px; font-weight: 800; }
+        h3 { font-size: 19px; margin: 32px 0 10px; }
+        p, li { font-size: 16px; color: var(--soft); }
+        strong { color: var(--paper); }
+        ul { padding-left: 22px; }
+        li { margin-bottom: 8px; }
+        footer { background: var(--tint); padding: 40px 28px; text-align: center; }
+        footer p { margin: 0; font-size: 14px; color: var(--body-ink); }
+        footer a { color: var(--ink); }
+        footer :focus-visible { outline-color: var(--ink); }
+    </style>
+</head>
+
+<body>
+
+    <header class="global is-sticky">
+      <div class="global-in">
+        <a class="global-mark" href="/"><img src="/assets/icon.svg" alt="OdoNexus" width="177" height="24"></a>
+        <nav class="global-links" aria-label="OdoNexus">
+          <a href="/">Home</a>
+          <details class="global-menu">
+            <summary>Addons</summary>
+            <ul>
+              <li><a href="/ai/"><strong>AI</strong><span>Chat, files, website, live chat and shop</span></a></li>
+              <li><a href="https://apps.odoo.com/apps/modules/browse?author=OdoNexus" target="_blank" rel="noopener"><strong>Odoo Apps</strong><span>All OdoNexus addons in the store</span></a></li>
+              <li class="soon">More categories are on the way.</li>
+            </ul>
+          </details>
+          <details class="global-menu is-current">
+            <summary>Odoo DevKit</summary>
+            <ul>
+              <li><a href="./">Overview</a></li>
+              <li><a href="./#features">Features</a></li>
+              <li><a href="./#requirements">Requirements</a></li>
+              <li><a href="documentation.html">Documentation</a></li>
+              <li><a href="https://plugins.jetbrains.com/plugin/35450-odoo-devkit-pro/pricing" target="_blank" rel="noopener">Pricing</a></li>
+              <li><a href="./#faq">FAQ</a></li>
+              <li><a href="https://github.com/odonexus/odoo-devkit" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+          </details>
+        </nav>
+        <a class="global-cta" href="https://plugins.jetbrains.com/plugin/35450-odoo-devkit-pro" target="_blank" rel="noopener">Get DevKit</a>
+      </div>
+    </header>
+
+    <main>
+        <div class="doc-meta">Legal</div>
+        <h1>Odoo DevKit — Developer End User License Agreement</h1>
+        <p class="lede"><strong>Last updated:</strong> 2026-08-25 &middot; <strong>Developer and Licensor:</strong>
+            OdoNexus (&quot;Developer&quot;, &quot;Licensor&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;).</p>
+        <div class="notice"><p><strong>This is a Developer EULA.</strong> The Developer is the sole licensor of Odoo DevKit. JetBrains s.r.o.,
+        which has its registered office at Na Hřebenech II 1718/8, Prague, 14000, Czech Republic,
+        registered with the Commercial Register kept by the Municipal Court of Prague, Section C, file
+        86211, ID No. 265 02 275 (&quot;JetBrains&quot;), operates JetBrains Marketplace and acts solely as a
+        reseller of the Plugin. <strong>JetBrains is not a party to this Agreement.</strong> Your contract for use of
+        the Plugin is with the Developer. JetBrains has no obligation under this Agreement to provide
+        maintenance, support, warranties, indemnification, or any other services for the Plugin.</p></div>
+        <p>This Developer End User License Agreement (&quot;Agreement&quot; or &quot;EULA&quot;) is concluded between you and the
+        Developer with respect to Odoo DevKit. By installing, activating, or using Odoo DevKit, you agree to
+        be bound by this Agreement. If you do not agree, do not install, activate, or use the Plugin.</p>
+        <h2 id="definitions">1. Definitions</h2>
+        <p>For purposes of this Agreement:</p>
+        <ul>
+        <li><strong>&quot;Confirmation&quot;</strong> means an email or other confirmation from JetBrains describing your right to
+        use a Paid Plugin and containing information about your license, Trial, or Subscription.</li>
+        <li><strong>&quot;Documentation&quot;</strong> means the then-current technical and user documentation for the Plugin made
+        available through JetBrains Marketplace or by the Developer.</li>
+        <li><strong>&quot;Fallback Date&quot;</strong> means the date falling twelve (12) months before the expiration of your
+        Subscription.</li>
+        <li><strong>&quot;Fallback Version&quot;</strong> means the most recent Plugin Version that the Developer made available for
+        public purchase before the Fallback Date, together with any bug-fix updates made available for
+        that Plugin Version. It excludes other updates or upgrades used between the Fallback Date and the
+        expiration of the Subscription.</li>
+        <li><strong>&quot;Free Plugin&quot;</strong> means a Plugin offered at no cost.</li>
+        <li><strong>&quot;JetBrains Marketplace&quot;</strong> means a platform operated by JetBrains or a JetBrains affiliate on
+        which JetBrains markets plugins for JetBrains products, including <a href="https://plugins.jetbrains.com/">https://plugins.jetbrains.com/</a>.</li>
+        <li><strong>&quot;Paid Plugin&quot;</strong> means a Plugin offered for a one-time fee or a recurring subscription fee.</li>
+        <li><strong>&quot;Plugin&quot;</strong> means Odoo DevKit, including any generally available updates or upgrades that you are
+        entitled to use under this Agreement.</li>
+        <li><strong>&quot;Plugin User&quot;</strong> means an individual authorized to access and use the Plugin under the applicable
+        license or Subscription plan.</li>
+        <li><strong>&quot;Plugin Version&quot;</strong> means a release, update, or upgrade of the Plugin other than a release
+        identified by the Developer as solely a bug-fix update.</li>
+        <li><strong>&quot;Subscription&quot;</strong> means your time-limited right to use a Paid Plugin during the Subscription
+        Period.</li>
+        <li><strong>&quot;Subscription Period&quot;</strong> means the period stated in your Confirmation.</li>
+        <li><strong>&quot;Trial&quot;</strong> means a time-limited evaluation right stated in your Confirmation or the Plugin's
+        JetBrains Marketplace listing.</li>
+        <li><strong>&quot;you&quot;</strong> or <strong>&quot;your&quot;</strong> means the individual or legal entity accepting this Agreement.</li>
+        </ul>
+        <h2 id="grant-of-license">2. Grant of License</h2>
+        <p>Subject to your compliance with this Agreement and payment of all applicable fees, the Developer
+        grants you a limited, worldwide, non-exclusive, non-transferable, and non-sublicensable license to:</p>
+        <ul>
+        <li>install the Plugin in a supported JetBrains product;</li>
+        <li>use the Plugin for your internal software-development purposes in accordance with your
+        Confirmation, Documentation, Subscription plan, and the limits in this Agreement;</li>
+        <li>permit no more Plugin Users to access or use the Plugin than your Confirmation or Subscription
+        plan allows; and</li>
+        <li>make backup copies solely for archival and disaster-recovery purposes.</li>
+        </ul>
+        <p>The license includes generally available updates and upgrades released during the period in which
+        you are entitled to use them, subject to the limitations applicable to a Fallback Version. This
+        Agreement licenses the Plugin; it does not sell or transfer ownership of the Plugin or any of its
+        components to you.</p>
+        <h2 id="restrictions">3. Restrictions</h2>
+        <p>Unless the Developer expressly authorizes it in writing, you may not, and may not permit any third
+        party to:</p>
+        <ul>
+        <li>copy the Plugin, except for the archival and disaster-recovery copies permitted by Section 2;</li>
+        <li>modify, translate, adapt, or create derivative works of the Plugin;</li>
+        <li>reverse engineer, decompile, disassemble, or otherwise attempt to derive the Plugin's source code;</li>
+        <li>rent, lease, lend, sell, sublicense, redistribute, assign, or otherwise transfer the Plugin or any
+        right granted under this Agreement;</li>
+        <li>share credentials, license keys, or access in a manner that exceeds the number of permitted Plugin
+        Users;</li>
+        <li>remove, obscure, or alter any proprietary notice contained in or displayed by the Plugin; or</li>
+        <li>circumvent or attempt to circumvent any licensing, Trial, access, or usage restriction in the
+        Plugin.</li>
+        </ul>
+        <p>The restrictions on modification, reverse engineering, decompilation, and disassembly apply only to
+        the maximum extent permitted by applicable law. They do not restrict a right that applicable law
+        expressly provides and does not allow the parties to waive by contract.</p>
+        <h2 id="license-types-subscription-trial-and-termination">4. License Types, Subscription, Trial, and Termination</h2>
+        <h3 id="license-duration">4.1. License duration</h3>
+        <p>The license type and duration are determined by your Confirmation:</p>
+        <ul>
+        <li>a license for a Free Plugin or a Paid Plugin purchased for a one-time license fee is perpetual;</li>
+        <li>a recurring-fee license is valid only for the applicable monthly or annual Subscription Period;
+        and</li>
+        <li>a Trial is valid only for the Trial period stated in the Confirmation or JetBrains Marketplace
+        listing.</li>
+        </ul>
+        <p>Any change to the availability or duration of future Trials does not shorten a Trial already granted
+        to you, except where the Confirmation or applicable law permits otherwise.</p>
+        <h3 id="subscription-limits">4.2. Subscription limits</h3>
+        <p>You must use a Subscription in accordance with the limits in your Subscription plan and
+        Confirmation. In particular, the number of Plugin Users must not exceed the number for which you
+        have purchased the Subscription.</p>
+        <h3 id="fallback-license">4.3. Fallback license</h3>
+        <p>If your Confirmation expressly provides a fallback license, then after the Subscription expires
+        without renewal, your license under Section 2 continues on a perpetual, royalty-free, non-exclusive,
+        non-transferable, and non-sublicensable basis solely for the Fallback Version. The fallback license
+        is granted only if you complied with this Agreement and paid the applicable Subscription fees in
+        full and without interruption for at least the preceding twelve (12) months.</p>
+        <p>If your Confirmation does not provide a fallback license, your right to use the Plugin ends when the
+        Subscription or Trial expires.</p>
+        <h3 id="termination-for-breach">4.4. Termination for breach</h3>
+        <p>The Developer may terminate this Agreement if you materially breach it and, where the breach is
+        capable of cure, fail to cure the breach within a reasonable period after receiving notice. The
+        Agreement may be terminated immediately where a cure period is not required by applicable law or
+        where the breach cannot reasonably be cured.</p>
+        <p>When your license expires or this Agreement is terminated, you must stop using and uninstall every
+        Plugin Version you are no longer entitled to use and destroy unauthorized copies. Sections 3, 5, 7,
+        8, 9, and 10 survive expiration or termination to the extent necessary to give them effect.</p>
+        <h2 id="intellectual-property">5. Intellectual Property</h2>
+        <p>The Plugin is protected by copyright and other intellectual-property laws and treaties. The
+        Developer or its licensors own all title, copyright, and other intellectual-property rights in the
+        Plugin. All rights not expressly granted under this Agreement are reserved.</p>
+        <h2 id="updates-and-support">6. Updates and Support</h2>
+        <p>During the period in which you are entitled to use the Plugin, you may use generally available
+        updates and upgrades released for your license, subject to any compatibility requirements in the
+        Documentation and the limitations applicable to a Fallback Version.</p>
+        <p>The Developer may provide bug fixes, updates, upgrades, and support through the Plugin's homepage
+        (<a href="https://odonexus.github.io/odoo-devkit/">https://odonexus.github.io/odoo-devkit/</a>) and issue tracker
+        (<a href="https://github.com/odonexus/odoo-devkit/issues">https://github.com/odonexus/odoo-devkit/issues</a>). Except as required by applicable law or expressly
+        stated in your Confirmation, the Developer is not obligated to create or release any particular
+        update, upgrade, fix, feature, or level of support, and may discontinue future development or support
+        of the Plugin.</p>
+        <h2 id="disclaimer-of-warranty">7. Disclaimer of Warranty</h2>
+        <p>THE PLUGIN IS PROVIDED &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot;, WITHOUT WARRANTIES OF ANY KIND. YOUR USE OF THE
+        PLUGIN IS AT YOUR OWN RISK. THE DEVELOPER PROVIDES NO WARRANTY AS TO THE PLUGIN'S USE OR PERFORMANCE.
+        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE DEVELOPER DISCLAIMS ALL WARRANTIES AND
+        CONDITIONS, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE,
+        NON-INFRINGEMENT, AND WARRANTIES RELATING TO THE PROVISION OF OR FAILURE TO PROVIDE SUPPORT SERVICES.</p>
+        <p>THE DEVELOPER DOES NOT WARRANT THAT THE PLUGIN IS ACCURATE, RELIABLE, OR CORRECT; THAT IT MEETS YOUR
+        REQUIREMENTS; THAT IT WILL BE AVAILABLE AT ANY PARTICULAR TIME OR LOCATION, UNINTERRUPTED, OR SECURE;
+        THAT ANY DEFECT OR ERROR WILL BE CORRECTED; OR THAT IT IS FREE OF VIRUSES OR OTHER HARMFUL
+        COMPONENTS. THE PLUGIN'S SUGGESTIONS, COMPLETIONS, NAVIGATION, INSPECTIONS, AND OTHER OUTPUT DO NOT
+        REPLACE YOUR OWN REVIEW OF YOUR CODE. EXCEPT AS REQUIRED BY APPLICABLE LAW, UPDATES AND UPGRADES ARE
+        PROVIDED ONLY ON AN &quot;AS AVAILABLE&quot; BASIS, AT THE DEVELOPER'S SOLE DISCRETION.</p>
+        <h2 id="limitation-of-liability">8. Limitation of Liability</h2>
+        <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT WILL THE DEVELOPER BE LIABLE FOR ANY
+        DIRECT OR INDIRECT COSTS, LOSSES, OR DAMAGES ASSOCIATED WITH THE USE OF, OR INABILITY TO USE, THE
+        PLUGIN. THE DEVELOPER WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR
+        PUNITIVE DAMAGES, OR FOR ANY LOST PROFITS, LOST DATA, BUSINESS INTERRUPTION, OR LOST BUSINESS
+        OPPORTUNITY, REGARDLESS OF THE LEGAL THEORY AND EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</p>
+        <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE DEVELOPER'S AGGREGATE LIABILITY ARISING OUT OF
+        OR RELATED TO THIS AGREEMENT OR THE PLUGIN WILL NOT EXCEED THE FEES YOU PAID FOR THE PLUGIN THROUGH
+        JETBRAINS MARKETPLACE DURING THE THREE-MONTH PERIOD PRECEDING THE EVENT GIVING RISE TO THE CLAIM. THIS
+        LIMITATION APPLIES EVEN IF THE DEVELOPER HAS BEEN ADVISED OF THE POSSIBILITY OF LIABILITY EXCEEDING
+        THAT AMOUNT AND NOTWITHSTANDING ANY FAILURE OF ESSENTIAL PURPOSE OF ANY LIMITED REMEDY.</p>
+        <p><strong>JETBRAINS' AND ITS AFFILIATES' LIABILITY IS EXCLUDED IN ITS ENTIRETY BECAUSE NEITHER JETBRAINS NOR
+        ANY JETBRAINS AFFILIATE IS A PARTY TO THE CONTRACTUAL RELATIONSHIP BETWEEN THE DEVELOPER AND YOU.</strong></p>
+        <p>Nothing in this Agreement excludes or limits any liability or statutory right that cannot lawfully
+        be excluded or limited.</p>
+        <h2 id="data-and-privacy">9. Data and Privacy</h2>
+        <p>The Plugin performs its code analysis and indexing locally in your JetBrains product. The Plugin does
+        not transmit, upload, or store your source code on a server operated by the Developer. JetBrains may
+        process information necessary for Marketplace licensing, activation, billing, and operation of its
+        products under JetBrains' own agreements and privacy policy. Such processing is performed by
+        JetBrains, not by the Developer under this Agreement.</p>
+        <h2 id="miscellaneous">10. Miscellaneous</h2>
+        <ul>
+        <li><strong>Entire agreement.</strong> This Agreement, together with your Confirmation and the applicable
+        Documentation, is the entire agreement between you and the Developer regarding the Plugin and
+        supersedes prior understandings on that subject. The Confirmation controls only with respect to
+        the applicable license type, Subscription or Trial period, number of Plugin Users, and any
+        expressly granted fallback license; this Agreement controls in all other respects.</li>
+        <li><strong>Severability.</strong> If a provision of this Agreement is held invalid or unenforceable, it will be
+        enforced to the maximum extent permitted, and the remaining provisions will remain in effect.</li>
+        <li><strong>No waiver.</strong> A failure or delay in enforcing a provision is not a waiver of the right to enforce
+        it later.</li>
+        <li><strong>Assignment.</strong> You may not assign this Agreement without the Developer's prior written consent.
+        The Developer may assign this Agreement in connection with a merger, reorganization, acquisition,
+        or sale of all or substantially all relevant assets, subject to applicable law.</li>
+        <li><strong>Changes.</strong> The Developer may update this Agreement from time to time. The Developer will identify
+        the current version by its &quot;Last updated&quot; date and will provide any notice required by applicable
+        law. A material change will apply prospectively and will not reduce rights already granted for a
+        fully paid perpetual license, except where you expressly agree or applicable law permits otherwise.</li>
+        <li><strong>Electronic communications.</strong> You agree that confirmations, notices, and other communications may
+        be provided electronically, subject to applicable law.</li>
+        </ul>
+        <h2 id="contact">Contact</h2>
+        <ul>
+        <li>Developer/Licensor: <strong>OdoNexus</strong></li>
+        <li>Home: <a href="https://odonexus.github.io/odoo-devkit/">https://odonexus.github.io/odoo-devkit/</a></li>
+        <li>Issue tracker: <a href="https://github.com/odonexus/odoo-devkit/issues">https://github.com/odonexus/odoo-devkit/issues</a></li>
+        <li>Email: <a href="mailto:odonexussoft@gmail.com">odonexussoft@gmail.com</a></li>
+        </ul>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 OdoNexus</p>
+    </footer>
+
+    <script src="assets/js/menu.js"></script>
+
+</body>
+
+</html>

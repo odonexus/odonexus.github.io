@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odoo DevKit — Odoo-aware code intelligence for your IDE</title>
+    <meta name="description"
+        content="Odoo-aware completion, navigation and type checking across Python, XML views, QWeb and Owl templates, JavaScript and SQL. Available today for PyCharm, with more IDEs planned.">
+    <meta name="theme-color" content="#0a0908">
+    <meta property="og:title" content="Odoo DevKit — Odoo-aware code intelligence for your IDE">
+    <meta property="og:description"
+        content="Odoo-aware completion, navigation and type checking, scoped to each addon's Odoo version and dependencies. Available today for PyCharm.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://odonexus.github.io/odoo-devkit/">
+    <meta property="og:site_name" content="Odoo DevKit">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Odoo DevKit — Odoo-aware code intelligence for your IDE">
+    <meta name="twitter:description"
+        content="Odoo-aware completion, navigation and type checking. Available today for PyCharm, with more IDEs planned.">
+    <link rel="canonical" href="https://odonexus.github.io/odoo-devkit/">
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/brand.css">
+
+    <style>
+        :root {
+            --bg: var(--night);
+            --bg-elev: var(--ink);
+            --bg-elev-2: #29231a;
+            --border: rgba(255, 255, 255, 0.1);
+            --border-strong: rgba(245, 185, 59, 0.34);
+            --gold: var(--accent);
+            --gold-soft: var(--glow);
+            --purple: #c583ae;
+            --purple-deep: #8a4a76;
+            --text: var(--paper);
+            --text-muted: var(--soft);
+            --text-dim: #a89d86;
+            --radius: 18px;
+            --max: 1380px;
+            --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+            --sans: "Schibsted Grotesk", system-ui, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.55;
+        }
+
+        p {
+            text-wrap: pretty;
+        }
+
+        h1,
+        h2,
+        h3 {
+            text-wrap: balance;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 300;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: var(--gold);
+            color: #221a08;
+            font-weight: 700;
+            text-decoration: none;
+            transform: translateY(-160%);
+            transition: transform .15s ease-out;
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        a {
+            color: inherit;
+        }
+
+        img,
+        svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        section {
+            position: relative;
+        }
+
+        code,
+        .mono {
+            font-family: var(--mono);
+        }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; border: 0; cursor: pointer; white-space: nowrap; transition: transform .15s ease, background-color .15s ease; }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary { background: var(--accent); color: var(--on-accent); }
+
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+        .btn-ghost { background: rgba(255, 255, 255, 0.1); color: var(--paper); }
+
+        .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .btn-lg { padding: 16px 28px; font-size: 17px; }
+
+        /* ---------- hero ---------- */
+        .hero { padding: clamp(40px, 6vw, 96px) 0 var(--gap); }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .hero-grid > *,
+        .feature-grid > * {
+            min-width: 0;
+        }
+
+        .eyebrow { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent); margin-bottom: 20px; }
+
+        .eyebrow .dot { display: none; }
+
+        h1 { font-size: clamp(2.75rem, 5.2vw, 5.25rem); line-height: .98; letter-spacing: -0.05em; margin: 0 0 28px; font-weight: 800; text-wrap: balance; }
+
+        h1 .accent { color: var(--accent); }
+
+        .lede { font-size: 20px; color: var(--text-muted); max-width: 560px; margin: 0 0 32px; }
+
+        .hero-ctas {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .hero-note {
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .hero-note code {
+            color: var(--text-muted);
+        }
+
+        /* mock editor visual */
+        .editor { position: relative; height: 340px; background: var(--bg-elev); border-radius: var(--radius); overflow: hidden; }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .editor-frame {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            animation: frameFade 16s infinite;
+        }
+
+        .editor-frame:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .editor-frame:nth-child(2) {
+            animation-delay: 4s;
+        }
+
+        .editor-frame:nth-child(3) {
+            animation-delay: 8s;
+        }
+
+        .editor-frame:nth-child(4) {
+            animation-delay: 12s;
+        }
+
+        @keyframes frameFade {
+            0% {
+                opacity: 0;
+            }
+
+            3% {
+                opacity: 1;
+            }
+
+            21% {
+                opacity: 1;
+            }
+
+            25% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+        .editor-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-elev-2);
+        }
+
+        .editor-bar .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .editor-bar .r {
+            background: #e5595a;
+        }
+
+        .editor-bar .y {
+            background: #e8b23c;
+        }
+
+        .editor-bar .g {
+            background: #5cb96f;
+        }
+
+        .editor-bar .file {
+            margin-left: 12px;
+            font-size: 12.5px;
+            color: var(--text-dim);
+            font-family: var(--mono);
+        }
+
+        .editor-body {
+            flex: 1;
+            padding: 22px 22px 26px;
+            font-family: var(--mono);
+            font-size: 13.5px;
+            position: relative;
+        }
+
+        .editor-body .ln {
+            color: var(--text-dim);
+            display: inline-block;
+            width: 22px;
+            user-select: none;
+        }
+
+        .editor-body .line {
+            white-space: pre;
+        }
+
+        .typed {
+            display: inline-block;
+            overflow: hidden;
+            white-space: pre;
+            vertical-align: bottom;
+            width: 0;
+        }
+
+        @keyframes typeF1 {
+
+            0%,
+            3% {
+                width: 0;
+            }
+
+            9%,
+            100% {
+                width: 8ch;
+            }
+        }
+
+        @keyframes typeF2 {
+
+            0%,
+            3% {
+                width: 0;
+            }
+
+            9%,
+            100% {
+                width: 5ch;
+            }
+        }
+
+        @keyframes typeF3 {
+
+            0%,
+            3% {
+                width: 0;
+            }
+
+            9%,
+            100% {
+                width: 3ch;
+            }
+        }
+
+        @keyframes typeF4 {
+
+            0%,
+            3% {
+                width: 0;
+            }
+
+            9%,
+            100% {
+                width: 6ch;
+            }
+        }
+
+        .editor-frame:nth-child(1) .typed {
+            animation: typeF1 16s infinite;
+        }
+
+        .editor-frame:nth-child(2) .typed {
+            animation: typeF2 16s infinite;
+            animation-delay: 4s;
+        }
+
+        .editor-frame:nth-child(3) .typed {
+            animation: typeF3 16s infinite;
+            animation-delay: 8s;
+        }
+
+        .editor-frame:nth-child(4) .typed {
+            animation: typeF4 16s infinite;
+            animation-delay: 12s;
+        }
+
+        @keyframes popIn {
+
+            0%,
+            9% {
+                opacity: 0;
+            }
+
+            9.1%,
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .tok-kw {
+            color: var(--purple);
+        }
+
+        .tok-fn {
+            color: var(--gold-soft);
+        }
+
+        .tok-str {
+            color: #9fd48a;
+        }
+
+        .tok-cls {
+            color: #7fb4e8;
+        }
+
+        .tok-cm {
+            color: var(--text-dim);
+        }
+
+        .popup {
+            position: absolute;
+            width: 260px;
+            background: #22201a;
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+            overflow: hidden;
+            font-size: 12.5px;
+        }
+
+        .popup .hd {
+            padding: 8px 12px;
+            color: var(--text-dim);
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+            letter-spacing: .03em;
+            text-transform: uppercase;
+        }
+
+        .popup .row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+        }
+
+        .popup .row.active {
+            background: rgba(245, 185, 59, 0.14);
+        }
+
+        .popup .icon {
+            width: 15px;
+            height: 15px;
+            border-radius: 4px;
+            flex: none;
+        }
+
+        .popup .icon.field {
+            background: #7fb4e8;
+        }
+
+        .popup .icon.method {
+            background: var(--gold);
+        }
+
+        .popup .icon.module {
+            background: var(--purple);
+        }
+
+        .popup.p1 {
+            left: 150px;
+            top: 146px;
+            animation: popIn 16s infinite;
+        }
+
+        .popup.p2 {
+            left: 168px;
+            top: 62px;
+            animation: popIn 16s infinite;
+            animation-delay: 4s;
+        }
+
+        .popup.p3 {
+            left: 180px;
+            top: 108px;
+            animation: popIn 16s infinite;
+            animation-delay: 8s;
+        }
+
+        .popup.p4 {
+            left: 162px;
+            top: 64px;
+            animation: popIn 16s infinite;
+            animation-delay: 12s;
+        }
+
+        .popup .name {
+            color: var(--text);
+        }
+
+        .popup .type {
+            margin-left: auto;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--text-dim);
+            font-size: 11.5px;
+        }
+
+        .editor.is-paused,
+        .editor.is-paused .editor-frame,
+        .editor.is-paused .typed,
+        .editor.is-paused .popup,
+        .editor.is-paused .caret {
+            animation-play-state: paused;
+        }
+
+        .caret {
+            display: inline-block;
+            width: 2px;
+            height: 14px;
+            background: var(--gold);
+            vertical-align: -2px;
+            animation: blink 1s steps(1) infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* ---------- brand: sticky page bar and one colour per section ---------- */
+        :root { --gap: clamp(72px, 9vw, 144px); }
+        #features { background: var(--tint); color: var(--ink); }
+        #features .section-head p { color: var(--body-ink); }
+        #inside { background: var(--accent); color: var(--on-accent); }
+        #inside .section-head p { color: var(--on-accent); }
+        #inside code { color: inherit; }
+        #inside :focus-visible, #pricing :focus-visible { outline-color: var(--ink); }
+        #pricing { background: var(--paper); color: var(--ink); }
+        #pricing .section-head p { color: var(--body-ink); }
+        #pricing .pricing-card :focus-visible { outline-color: var(--accent); }
+        .cred-item code { color: inherit; }
+        .req-table tbody tr:nth-child(odd) { background: rgba(255, 255, 255, 0.04); }
+        footer :focus-visible { outline-color: var(--ink); }
+        footer .logo { filter: brightness(.55); }
+        /* heading beside its content, so neither half of these sections is empty */
+        @media (min-width: 981px) {
+            #pricing .wrap, #faq .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(32px, 6vw, 112px); align-items: start; }
+            .faq { max-width: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .caret {
+                animation: none;
+            }
+
+            .editor-frame {
+                animation: none;
+                opacity: 0;
+            }
+
+            .editor-frame:first-child {
+                opacity: 1;
+            }
+
+            .typed {
+                animation: none;
+                width: auto;
+            }
+
+            .popup {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+
+            .editor {
+                animation: none;
+            }
+
+            h1 .accent {
+                animation: none;
+            }
+
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        /* ---------- shared section chrome ---------- */
+        .section { padding: var(--gap) 0; }
+
+        .section-head { max-width: 720px; margin: 0 0 clamp(32px, 5vw, 64px); }
+
+        .section-head.left {
+            margin: 0 0 44px;
+            text-align: left;
+        }
+
+        h2 { font-size: clamp(2.25rem, 1.3rem + 3.4vw, 4rem); line-height: 1; letter-spacing: -0.04em; margin: 0 0 18px; font-weight: 800; text-wrap: balance; }
+
+        .section-head p { color: var(--text-muted); font-size: 19px; margin: 0; max-width: 56ch; }
+
+        /* ---------- feature blocks ---------- */
+        .file-tab {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-family: var(--mono);
+            font-size: 12.5px;
+            color: var(--text-dim);
+            margin-bottom: 16px;
+        }
+
+        .file-tab .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            flex: none;
+        }
+
+        .tag { display: inline-block; margin-left: 10px; font-size: 12px; font-weight: 700; color: var(--on-accent); background: var(--accent); padding: 2px 10px; border-radius: 999px; vertical-align: 3px; }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .feature-block { background: var(--ink); color: var(--paper); border-radius: 24px; padding: clamp(20px, 2.4vw, 36px); transition: transform .2s ease-out; }
+
+        .feature-block:hover { transform: translateY(-4px); }
+
+        .feature-copy {
+            margin-bottom: 20px;
+        }
+
+        .feature-copy h3 { font-size: 26px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; font-weight: 800; }
+
+        .feature-copy p { margin: 0; color: var(--text-muted); font-size: 16.5px; }
+
+        .feature-copy p code {
+            color: var(--gold-soft);
+            font-size: 13.5px;
+            background: rgba(245, 185, 59, 0.08);
+            padding: 1px 6px;
+            border-radius: 5px;
+        }
+
+        .feature-shot {
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius);
+            background: rgba(21, 19, 16, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .feature-shot span {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .feature-shot img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: calc(var(--radius) - 1px);
+        }
+
+        .feature-shot:has(img) {
+            border-style: solid;
+            border-color: var(--border);
+            padding: 0;
+            background: var(--bg-elev);
+        }
+
+        .feature-shot:has(.shot-slider) {
+            display: block;
+            padding: 0;
+        }
+
+        /* ---------- feature screenshot slideshow + lightbox ---------- */
+        .shot-slider {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: calc(var(--radius) - 1px);
+            cursor: grab;
+            touch-action: pan-y;
+            user-select: none;
+        }
+
+        .shot-slider.is-dragging {
+            cursor: grabbing;
+        }
+
+        .shot-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shot-track img {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            -webkit-user-drag: none;
+        }
+
+        .shot-slider .preview-action {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 100px;
+            background: rgba(10, 9, 8, 0.7);
+            border: 1px solid var(--border-strong);
+            color: var(--text);
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: .01em;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity .2s ease-out, transform .2s ease-out;
+            cursor: pointer;
+            z-index: 3;
+        }
+
+        .shot-slider:hover .preview-action,
+        .shot-slider .preview-action:focus-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .shot-pause {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border: 1px solid var(--border-strong);
+            border-radius: 50%;
+            background: rgba(10, 9, 8, 0.82);
+            color: var(--text);
+            font-size: 14px;
+            cursor: pointer;
+            transition: background .15s ease-out, border-color .15s ease-out;
+        }
+
+        .shot-pause:hover {
+            background: rgba(245, 185, 59, 0.16);
+            border-color: var(--gold);
+        }
+
+        .shot-dots {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3;
+            touch-action: none;
+            cursor: grab;
+        }
+
+        .shot-dots.is-dragging {
+            cursor: grabbing;
+        }
+
+        .shot-dots button {
+            position: relative;
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .shot-dots button::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(243, 239, 231, 0.4);
+            transform: translate(-50%, -50%);
+            transition: background .2s ease;
+        }
+
+        .shot-dots button:hover::before {
+            background: rgba(243, 239, 231, 0.65);
+        }
+
+        .shot-dots .dot-indicator {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: var(--gold);
+            box-shadow: 0 0 8px rgba(245, 185, 59, 0.55);
+            transform: translate(0, -50%);
+            transform-origin: left center;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            width: 100vw;
+            height: 100dvh;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            border: 0;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            padding: max(48px, env(safe-area-inset-top)) max(48px, env(safe-area-inset-right))
+                max(48px, env(safe-area-inset-bottom)) max(48px, env(safe-area-inset-left));
+            background: rgba(5, 4, 3, 0.88);
+            color: var(--text);
+        }
+
+        .lightbox:not([open]) {
+            display: none;
+        }
+
+        .lightbox[open] {
+            display: flex;
+        }
+
+        .lightbox::backdrop {
+            background: transparent;
+        }
+
+        .lightbox-viewport {
+            position: relative;
+            max-width: 90vw;
+            max-height: 78vh;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--border-strong);
+            cursor: grab;
+            touch-action: pan-y;
+            user-select: none;
+        }
+
+        .lightbox-viewport.is-dragging {
+            cursor: grabbing;
+        }
+
+        .lightbox-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        .lightbox-track img {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            background: var(--bg-elev);
+            -webkit-user-drag: none;
+        }
+
+        .lightbox-dots {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            touch-action: none;
+            cursor: grab;
+        }
+
+        .lightbox-dots.is-dragging {
+            cursor: grabbing;
+        }
+
+        .lightbox-dots button {
+            position: relative;
+            width: 26px;
+            height: 24px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .lightbox-dots button::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(243, 239, 231, 0.4);
+            transform: translate(-50%, -50%);
+            transition: background .2s ease;
+        }
+
+        .lightbox-dots button:hover::before {
+            background: rgba(243, 239, 231, 0.65);
+        }
+
+        .lightbox-dots .dot-indicator {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--gold);
+            box-shadow: 0 0 8px rgba(245, 185, 59, 0.55);
+            transform: translate(0, -50%);
+            transform-origin: left center;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .lightbox-close,
+        .lightbox-nav {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            background: rgba(21, 19, 16, 0.75);
+            color: var(--text);
+            cursor: pointer;
+            transition: background .15s ease, border-color .15s ease;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-nav:hover {
+            background: rgba(245, 185, 59, 0.16);
+            border-color: var(--gold);
+        }
+
+        .lightbox-close {
+            top: 22px;
+            right: 26px;
+            width: 42px;
+            height: 42px;
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .lightbox-nav {
+            top: 50%;
+            transform: translateY(-50%);
+            width: 46px;
+            height: 46px;
+            font-size: 17px;
+            z-index: 5;
+        }
+
+        .lightbox-nav.prev {
+            left: 18px;
+        }
+
+        .lightbox-nav.next {
+            right: 18px;
+        }
+
+        .lightbox-nav[hidden],
+        .lightbox-dots[hidden] {
+            display: none;
+        }
+
+        /* ---------- credibility ---------- */
+        .cred-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .cred-item { display: flex; gap: 16px; padding: 28px; border-radius: 20px; background: var(--paper); color: var(--ink); }
+
+
+        .cred-mark { display: none; }
+
+        .cred-item h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.25; }
+
+        .cred-item p { margin: 0; color: var(--body-ink); font-size: 16px; }
+
+        /* ---------- requirements ---------- */
+        .req-table-wrap { position: relative; overflow-x: auto; border-radius: var(--radius); background: var(--ink); }
+
+        .req-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14.5px;
+        }
+
+        .req-table th,
+        .req-table td { padding: 16px 22px; text-align: left; white-space: nowrap; }
+
+        .req-table td { color: var(--text-muted); }
+
+        .req-table th { font-size: 15px; font-weight: 700; color: var(--accent); border-bottom: 0; }
+
+        .req-table td {
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .req-table tbody th { font-size: inherit; font-weight: 400; color: var(--text-muted); }
+
+        .req-table tr:last-child td,
+        .req-table tr:last-child th {
+            border-bottom: none;
+        }
+
+        .req-table th:not(:first-child),
+        .req-table td:not(:first-child) {
+            text-align: center;
+        }
+
+        .req-table td.yes {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .req-table td.no {
+            color: var(--text-dim);
+        }
+
+        .req-note {
+            margin: 18px 0 0;
+            color: var(--text-dim);
+            font-size: 14px;
+        }
+
+        /* ---------- pricing ---------- */
+        .pricing-card { max-width: 560px; background: var(--ink); color: var(--paper); border-radius: 24px; padding: 48px; }
+
+
+        .pricing-card .plan-name { font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+
+        .pricing-card h3 { font-size: 36px; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 12px; font-weight: 800; }
+
+        .pricing-card .price-note {
+            color: var(--text-muted);
+            font-size: 14.5px;
+            margin: 0 0 26px;
+        }
+
+        .pricing-card ul {
+            margin: 0 0 30px;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pricing-card li {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .pricing-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .pricing-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pricing-fine {
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--text-dim);
+            margin-top: 18px;
+        }
+
+        /* ---------- faq ---------- */
+        .faq { max-width: 860px; display: flex; flex-direction: column; gap: 8px; }
+
+        .faq-item { background: var(--ink); border-radius: var(--radius); padding: 24px 28px; }
+
+        .faq-item:first-child {
+            border-top: none;
+        }
+
+        .faq-item h3 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; }
+
+        .faq-item p { margin: 0; color: var(--text-muted); font-size: 16px; }
+
+        .faq-item p code {
+            color: var(--gold-soft);
+            font-size: 13px;
+        }
+
+        /* ---------- footer ---------- */
+        footer { background: var(--tint); color: var(--ink); padding: 56px 0; }
+
+        .foot-grid {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .foot-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .foot-brand .logo {
+            height: 18px;
+            width: auto;
+        }
+
+        .foot-brand span { font-size: 14px; color: var(--body-ink); }
+
+        .foot-links {
+            display: flex;
+            gap: 26px;
+            flex-wrap: wrap;
+        }
+
+        .foot-links a { text-decoration: none; color: var(--ink); font-size: 15px; font-weight: 700; }
+
+        .foot-links a:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+        /* ---------- responsive ---------- */
+        @media (max-width: 980px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cred-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cred-item:nth-child(2) {
+                border-top: 1px solid var(--border);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .wrap {
+                padding: 0 20px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+
+            .section {
+                padding: 64px 0;
+            }
+
+            .editor-body {
+                padding: 18px 14px 22px;
+                font-size: 11.5px;
+            }
+
+            .editor-frame .popup {
+                left: auto;
+                right: 8px;
+                width: min(240px, calc(100% - 16px));
+            }
+
+            .req-table th,
+            .req-table td {
+                padding: 12px 14px;
+                font-size: 13.5px;
+            }
+
+            .pricing-card {
+                padding: 28px;
+            }
+        }
+
+        @media (max-width: 520px) {
+
+            .hero-ctas {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-ctas .btn {
+                width: 100%;
+            }
+
+            .lightbox {
+                padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+                    max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#top">Skip to main content</a>
+
+    <header class="global is-sticky">
+      <div class="global-in">
+        <a class="global-mark" href="/"><img src="/assets/icon.svg" alt="OdoNexus" width="177" height="24"></a>
+        <nav class="global-links" aria-label="OdoNexus">
+          <a href="/">Home</a>
+          <details class="global-menu">
+            <summary>Addons</summary>
+            <ul>
+              <li><a href="/ai/"><strong>AI</strong><span>Chat, files, website, live chat and shop</span></a></li>
+              <li><a href="https://apps.odoo.com/apps/modules/browse?author=OdoNexus" target="_blank" rel="noopener"><strong>Odoo Apps</strong><span>All OdoNexus addons in the store</span></a></li>
+              <li class="soon">More categories are on the way.</li>
+            </ul>
+          </details>
+          <details class="global-menu is-current">
+            <summary>Odoo DevKit</summary>
+            <ul>
+              <li><a href="./">Overview</a></li>
+              <li><a href="./#features">Features</a></li>
+              <li><a href="./#requirements">Requirements</a></li>
+              <li><a href="documentation.html">Documentation</a></li>
+              <li><a href="https://plugins.jetbrains.com/plugin/35450-odoo-devkit-pro/pricing" target="_blank" rel="noopener">Pricing</a></li>
+              <li><a href="./#faq">FAQ</a></li>
+              <li><a href="https://github.com/odonexus/odoo-devkit" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+          </details>
+        </nav>
+        <a class="global-cta" href="https://plugins.jetbrains.com/plugin/35450-odoo-devkit-pro" target="_blank" rel="noopener">Get DevKit</a>
+      </div>
+    </header>
+
+    <main id="top">
+
+        <!-- ============ HERO ============ -->
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <div>
+                    <div class="eyebrow"><span class="dot"></span> Odoo intelligence for your IDE</div>
+                    <h1>Your IDE finally<br>understands <span class="accent">Odoo</span>.</h1>
+                    <p class="lede">
+                        Completion, navigation and type checking that read your real Odoo source, across
+                        Python, XML views, QWeb and Owl templates, JavaScript and SQL. Odoo-aware suggestions
+                        are scoped to the addon you're in: its Odoo version and its <code>depends</code> list.
+                    </p>
+                    <div class="hero-ctas">
+                        <a class="btn btn-primary btn-lg" href="https://plugins.jetbrains.com/plugin/35450-odoo-devkit-pro"
+                            target="_blank" rel="noopener">Get Odoo DevKit &nbsp;&rarr;</a>
+                        <a class="btn btn-ghost btn-lg" href="#features">See what it does</a>
+                    </div>
+                    <p class="hero-note">Available on JetBrains Marketplace &middot; PyCharm 2025.1+ &middot; Odoo 10+</p>
+                </div>
+
+                <div class="editor" aria-hidden="true">
+                    <div class="editor-frame">
+                        <div class="editor-bar">
+                            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                            <span class="file">sale_order.py</span>
+                        </div>
+                        <div class="editor-body">
+                            <div class="line"><span class="ln">1</span><span class="tok-kw">class</span> <span class="tok-cls">SaleOrder</span>(models.Model):</div>
+                            <div class="line"><span class="ln">2</span>&nbsp;&nbsp;&nbsp;&nbsp;_inherit = <span class="tok-str">'sale.order'</span></div>
+                            <div class="line">&nbsp;</div>
+                            <div class="line"><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-kw">def</span> <span class="tok-fn">_check_amount</span>(self):</div>
+                            <div class="line"><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;partner = self.partner_id</div>
+                            <div class="line"><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-kw">if</span> <span class="typed">partner.</span><span class="caret"></span></div>
+                            <div class="line"><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-cm"># typed as res.partner</span></div>
+                            <div class="popup p1">
+                                <div class="hd">res.partner</div>
+                                <div class="row active"><span class="icon field"></span><span class="name">credit_limit</span><span class="type">float</span></div>
+                                <div class="row"><span class="icon field"></span><span class="name">property_payment_term_id</span><span class="type">account.payment.term</span></div>
+                                <div class="row"><span class="icon method"></span><span class="name">action_view_partner_invoices()</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="editor-frame">
+                        <div class="editor-bar">
+                            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                            <span class="file">sale_report.py</span>
+                        </div>
+                        <div class="editor-body">
+                            <div class="line"><span class="ln">1</span><span class="tok-kw">from</span> odoo <span class="tok-kw">import</span> models</div>
+                            <div class="line"><span class="ln">2</span><span class="tok-kw">from</span> odoo.addons.<span class="typed">sale_</span><span class="caret"></span></div>
+                            <div class="line">&nbsp;</div>
+                            <div class="line"><span class="ln">3</span><span class="tok-kw">class</span> <span class="tok-cls">SaleReport</span>(models.Model):</div>
+                            <div class="line"><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;_inherit = <span class="tok-str">'sale.report'</span></div>
+                            <div class="line">&nbsp;</div>
+                            <div class="line"><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tok-kw">def</span> <span class="tok-fn">action_confirm</span>(self):</div>
+                            <div class="popup p2">
+                                <div class="hd">odoo/addons</div>
+                                <div class="row active"><span class="icon module"></span><span class="name">sale_management</span></div>
+                                <div class="row"><span class="icon module"></span><span class="name">sale_stock</span></div>
+                                <div class="row"><span class="icon module"></span><span class="name">sale_project</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="editor-frame">
+                        <div class="editor-bar">
+                            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                            <span class="file">sale_order_views.xml</span>
+                        </div>
+                        <div class="editor-body">
+                            <div class="line"><span class="ln">1</span>&lt;<span class="tok-kw">record</span> id=<span class="tok-str">"view_form"</span> model=<span class="tok-str">"ir.ui.view"</span>&gt;</div>
+                            <div class="line"><span class="ln">2</span>&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tok-kw">field</span> name=<span class="tok-str">"model"</span>&gt;sale.order&lt;/<span class="tok-kw">field</span>&gt;</div>
+                            <div class="line"><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tok-kw">field</span> name=<span class="tok-str">"arch"</span> type=<span class="tok-str">"xml"</span>&gt;</div>
+                            <div class="line"><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tok-kw">field</span> name=<span class="tok-str">"<span class="typed">par</span></span><span class="caret"></span></div>
+                            <div class="line">&nbsp;</div>
+                            <div class="line"><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/<span class="tok-kw">field</span>&gt;</div>
+                            <div class="line"><span class="ln">6</span>&lt;/<span class="tok-kw">record</span>&gt;</div>
+                            <div class="popup p3">
+                                <div class="hd">sale.order</div>
+                                <div class="row active"><span class="icon field"></span><span class="name">partner_id</span><span class="type">res.partner</span></div>
+                                <div class="row"><span class="icon field"></span><span class="name">partner_shipping_id</span><span class="type">res.partner</span></div>
+                                <div class="row"><span class="icon field"></span><span class="name">partner_invoice_id</span><span class="type">res.partner</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="editor-frame">
+                        <div class="editor-bar">
+                            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                            <span class="file">product_card.xml</span>
+                        </div>
+                        <div class="editor-body">
+                            <div class="line"><span class="ln">1</span>&lt;<span class="tok-kw">t</span> t-name=<span class="tok-str">"ProductCard"</span>&gt;</div>
+                            <div class="line"><span class="ln">2</span>&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tok-kw">div</span> t-if=<span class="tok-str">"<span class="typed">state.</span></span><span class="caret"></span></div>
+                            <div class="line"><span class="ln">3</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tok-kw">span</span> t-esc=<span class="tok-str">"props.name"</span>/&gt;</div>
+                            <div class="line"><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/<span class="tok-kw">div</span>&gt;</div>
+                            <div class="line">&nbsp;</div>
+                            <div class="line"><span class="ln">5</span>&lt;/<span class="tok-kw">t</span>&gt;</div>
+                            <div class="popup p4">
+                                <div class="hd">state</div>
+                                <div class="row active"><span class="icon field"></span><span class="name">icon</span><span class="type">string</span></div>
+                                <div class="row"><span class="icon field"></span><span class="name">isFavorite</span><span class="type">boolean</span></div>
+                                <div class="row"><span class="icon field"></span><span class="name">quantity</span><span class="type">number</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FEATURES ============ -->
+        <section class="section" id="features">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>Everywhere Odoo touches your code</h2>
+                    <p>None of this is a snippet library. Each feature reads the addon you have open and
+                        its real <code class="mono">_inherit</code> chain.</p>
+                </div>
+
+                <div class="feature-grid">
+
+                <div class="feature-block">
+                    <div class="feature-copy">
+                        <div class="file-tab"><span class="dot" style="background:var(--gold-soft)"></span>models.py</div>
+                        <h3>Imports that resolve to real files</h3>
+                        <p><code>odoo.addons</code> is a namespace Odoo builds at runtime, not a real
+                            package, so plain Python support can't follow an import into another addon.
+                            Odoo DevKit locates the addon on disk and resolves the import, whether it
+                            sits in your project, a dependency, or a sibling workspace module.</p>
+                    </div>
+                    <div class="feature-shot">
+                        <div class="shot-slider">
+                            <div class="shot-track">
+                                <img src="assets/img/import_module.gif" width="1920" height="1080" alt="Odoo DevKit resolving and completing an import from another addon" loading="lazy" draggable="false">
+                            </div>
+                            <button type="button" class="preview-action" aria-label="Open screenshot preview">Open preview</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-block">
+                    <div class="feature-copy">
+                        <div class="file-tab"><span class="dot" style="background:var(--gold-soft)"></span>models.py</div>
+                        <h3>A dozen <code>_inherit</code> classes. One model.</h3>
+                        <p>Odoo builds one model out of <code>_inherit</code> classes scattered over a
+                            dozen addons, and <code>_inherits</code> delegation follows different rules
+                            again. DevKit rebuilds that merge, so <code>self.env[...]</code> carries a
+                            real, chainable type through ORM calls, and a field from outside your
+                            <code>depends</code> is flagged before you run anything.</p>
+                    </div>
+                    <div class="feature-shot">
+                        <div class="shot-slider" data-interval="4000">
+                            <div class="shot-track">
+                                <img src="assets/img/orm/1.gif" width="1920" height="1080" alt="Odoo DevKit following an ORM chain call to a typed recordset" loading="lazy" draggable="false">
+                                <img src="assets/img/orm/2.gif" width="1920" height="1080" alt="Odoo DevKit flagging a field outside the addon's depends chain" loading="lazy" draggable="false">
+                                <img src="assets/img/orm/3.gif" width="1920" height="1080" alt="Odoo DevKit merging a model's _inherit classes into one completion popup" loading="lazy" draggable="false">
+                            </div>
+                            <button type="button" class="preview-action" aria-label="Open screenshot preview">Open preview</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-block">
+                    <div class="feature-copy">
+                        <div class="file-tab"><span class="dot" style="background:var(--purple)"></span>views.xml</div>
+                        <h3>Beyond plain-text XML</h3>
+                        <p>To generic XML tooling, a <code>&lt;field name=&quot;&quot;&gt;</code> attribute or a
+                            domain tuple is just text, so a typo may surface only when the view loads.
+                            DevKit resolves the model behind each reference, follows
+                            <code>inherit_id</code> and <code>&lt;xpath&gt;</code> through inherited views,
+                            and adds gutter navigation to matched nodes in the parent view.</p>
+                    </div>
+                    <div class="feature-shot">
+                        <div class="shot-slider">
+                            <div class="shot-track">
+                                <img src="assets/img/xml/record.gif" width="1920" height="1080" alt="Odoo DevKit completing a field name attribute inside a view's XML" loading="lazy" draggable="false">
+                                <img src="assets/img/xml/record_inherit.gif" width="1920" height="1080" alt="A gutter icon on an xpath locator jumping to the matching node in the parent view" loading="lazy" draggable="false">
+                            </div>
+                            <button type="button" class="preview-action" aria-label="Open screenshot preview">Open preview</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-block">
+                    <div class="feature-copy">
+                        <div class="file-tab"><span class="dot" style="background:#e0955a"></span>xml / csv</div>
+                        <h3>One external ID system, many data files</h3>
+                        <p><code>&lt;record&gt;</code>, <code>&lt;template&gt;</code> and a CSV row all
+                            declare the same kind of external id. DevKit indexes the three identically,
+                            so Go to Symbol, Ctrl+click and Find Usages land on the declaration wherever
+                            it lives.</p>
+                    </div>
+                    <div class="feature-shot">
+                        <div class="shot-slider">
+                            <div class="shot-track">
+                                <img src="assets/img/external_id/record.gif" width="1920" height="1080" alt="Ctrl+clicking an external id declared in a &lt;record&gt;" loading="lazy" draggable="false">
+                                <img src="assets/img/external_id/template.gif" width="1920" height="1080" alt="Ctrl+clicking an external id declared in a &lt;template&gt;" loading="lazy" draggable="false">
+                                <img src="assets/img/external_id/csv.gif" width="1920" height="1080" alt="Ctrl+clicking an external id declared in a CSV data file" loading="lazy" draggable="false">
+                                <img src="assets/img/external_id/symbol.gif" width="1920" height="1080" alt="Finding an external id by name through Go to Symbol" loading="lazy" draggable="false">
+                            </div>
+                            <button type="button" class="preview-action" aria-label="Open screenshot preview">Open preview</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-block">
+                    <div class="feature-copy">
+                        <div class="file-tab"><span class="dot" style="background:var(--purple)"></span>templates.xml</div>
+                        <h3>Templates that know what's in scope</h3>
+                        <p>DevKit models the QWeb engine itself: every <code>t-*</code> directive, plus the
+                            exact variables Odoo puts in scope for each one, from <code>env</code> and the
+                            record's fields down to an earlier <code>t-set</code>. Completion offers only
+                            what exists at render time, and Ctrl+click goes to where a variable was
+                            declared.</p>
+                    </div>
+                    <div class="feature-shot">
+                        <div class="shot-slider">
+                            <div class="shot-track">
+                                <img src="assets/img/xml/template.gif" width="1165" height="608" alt="Odoo DevKit completing a QWeb directive and context-variable expression" loading="lazy" draggable="false">
+                            </div>
+                            <button type="button" class="preview-action" aria-label="Open screenshot preview">Open preview</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-block">
+                    <div class="feature-copy">
+                        <div class="file-tab"><span class="dot" style="background:#7fb4e8"></span>component.js</div>
+                        <h3>The framework on top of JavaScript</h3>
+                        <p>Odoo layers its own module system, Owl components, registries, services and
+                            hooks over plain JavaScript. DevKit models those Odoo-specific layers so
+                            completion and navigation can resolve registry keys, service names and patched
+                            class members.</p>
+                    </div>
+                    <div class="feature-shot">
+                        <div class="shot-slider">
+                            <div class="shot-track">
+                                <img src="assets/img/js/component.gif" width="1920" height="1080" alt="Odoo DevKit completing and highlighting Owl component syntax" loading="lazy" draggable="false">
+                                <img src="assets/img/js/inline_template.gif" width="1920" height="1080" alt="Odoo DevKit completing an inline Owl template written as a tagged xml template literal" loading="lazy" draggable="false">
+                                <img src="assets/img/js/patching.gif" width="1920" height="1080" alt="Odoo DevKit showing override gutters and member support inside an Odoo JavaScript patch" loading="lazy" draggable="false">
+                            </div>
+                            <button type="button" class="preview-action" aria-label="Open screenshot preview">Open preview</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-block">
+                    <div class="feature-copy">
+                        <div class="file-tab"><span class="dot" style="background:#9fd48a"></span>queries.sql<span class="tag">Pro</span></div>
+                        <h3>Raw SQL, still Odoo-aware</h3>
+                        <p>SQL inside Odoo cursor calls still belongs to your model layer. DevKit injects
+                            PostgreSQL support into the query, completes model-backed tables, relation
+                            tables and stored columns within the addon's dependency scope, and links SQL
+                            columns back to their Python field declarations.</p>
+                    </div>
+                    <div class="feature-shot">
+                        <div class="shot-slider">
+                            <div class="shot-track">
+                                <img src="assets/img/sql/raw_sql.gif" width="1920" height="1080" alt="Odoo DevKit adding PostgreSQL support to an Odoo cursor query, completing Odoo tables and navigating from a SQL column to its Python field" loading="lazy" draggable="false">
+                            </div>
+                            <button type="button" class="preview-action" aria-label="Open screenshot preview">Open preview</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-block">
+                    <div class="feature-copy">
+                        <div class="file-tab"><span class="dot" style="background:var(--purple-deep)"></span>run/debug</div>
+                        <h3>Run Odoo, already configured</h3>
+                        <p>DevKit finds your Odoo launcher and creates a ready-to-run configuration with
+                            the right addon paths and defaults. Run or debug from your code or tests.</p>
+                    </div>
+                    <div class="feature-shot">
+                        <div class="shot-slider">
+                            <div class="shot-track">
+                                <img src="assets/img/run/odoo-run.gif" width="2560" height="1392" alt="Odoo DevKit finding a launcher and creating an Odoo run configuration" loading="lazy" draggable="false">
+                            </div>
+                            <button type="button" class="preview-action" aria-label="Open screenshot preview">Open preview</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-block">
+                    <div class="feature-copy">
+                        <div class="file-tab"><span class="dot" style="background:#e5595a"></span>problems.log</div>
+                        <h3>Inspections with Odoo context</h3>
+                        <p>Generic inspections see isolated Python or XML. DevKit sees the addon around
+                            it&mdash;its Odoo version, dependency graph, model metadata, templates and
+                            routes. That context powers relevant warnings across the stack, helping you
+                            catch compatibility, correctness and security problems earlier.</p>
+                    </div>
+                    <div class="feature-shot">
+                        <div class="shot-slider">
+                            <div class="shot-track">
+                                <img src="assets/img/warning/view_type_deprecated.png" width="1920" height="1080" alt="Odoo DevKit flagging &lt;tree&gt; as deprecated on an Odoo 18 project" loading="lazy" draggable="false">
+                                <img src="assets/img/warning/attr_deprecated.png" width="1920" height="1080" alt="Odoo DevKit flagging attrs= as removed on an Odoo 17+ project" loading="lazy" draggable="false">
+                                <img src="assets/img/warning/directive_deprecated.png" width="1920" height="1080" alt="Odoo DevKit flagging t-esc and t-raw as deprecated in favor of t-out on an Odoo 16+ project" loading="lazy" draggable="false">
+                                <img src="assets/img/warning/sudo.png" width="1920" height="1080" alt="Odoo DevKit warning that sudo() bypasses access rights inside a public route" loading="lazy" draggable="false">
+                                <img src="assets/img/warning/template_attribute.png" width="1920" height="1080" alt="Odoo DevKit flagging a t-else with no preceding t-if/t-elif sibling" loading="lazy" draggable="false">
+                                <img src="assets/img/warning/invalid_model.png" width="1920" height="1080" alt="Odoo DevKit flagging a model outside the current addon's dependency chain" loading="lazy" draggable="false">
+                            </div>
+                            <button type="button" class="preview-action" aria-label="Open screenshot preview">Open preview</button>
+                        </div>
+                    </div>
+                </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CREDIBILITY ============ -->
+        <section class="section" id="inside">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>Built for large, multi-addon Odoo codebases</h2>
+                    <p>The parts of Odoo's ORM that break simpler tools, or make them slow, are the parts
+                        Odoo DevKit is designed around.</p>
+                </div>
+
+                <div class="cred-grid">
+                    <div class="cred-item">
+                        <div class="cred-mark">▸</div>
+                        <div>
+                            <h3>Multiple Odoo versions, kept separate</h3>
+                            <p>Several Odoo versions can sit in one project. Every lookup is scoped to the
+                                addon's own version and dependencies, so a v16 model never turns up in v18
+                                completion.</p>
+                        </div>
+                    </div>
+                    <div class="cred-item">
+                        <div class="cred-mark">▸</div>
+                        <div>
+                            <h3><code class="mono">_inherit</code> vs <code class="mono">_inherits</code>, handled
+                                correctly
+                            </h3>
+                            <p>SQL columns and ORM fields follow different rules for
+                                <code class="mono">_inherit</code> and <code class="mono">_inherits</code>.
+                                DevKit models both, instead of collapsing them into one mechanism.</p>
+                        </div>
+                    </div>
+                    <div class="cred-item">
+                        <div class="cred-mark">▸</div>
+                        <div>
+                            <h3>Stays fast on heavily-extended models</h3>
+                            <p>Lookups go through a search index rather than re-reading every file on each
+                                keystroke, even for a model extended across dozens of addons.</p>
+                        </div>
+                    </div>
+                    <div class="cred-item">
+                        <div class="cred-mark">▸</div>
+                        <div>
+                            <h3>Tested against Odoo source</h3>
+                            <p>Automated tests check behavior against Odoo's own source, version by
+                                version.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ REQUIREMENTS ============ -->
+        <section class="section" id="requirements">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>Available today on PyCharm</h2>
+                    <p>The current Marketplace release supports PyCharm 2025.1 or newer (build
+                        <code class="mono">251</code>+), in either edition, and Odoo 10+. Requirements
+                        for additional IDEs will be listed here as each integration ships.</p>
+                </div>
+
+                <div class="req-table-wrap">
+                    <table class="req-table">
+                        <caption class="sr-only">Odoo DevKit feature availability by PyCharm edition</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Capability</th>
+                                <th scope="col">Community</th>
+                                <th scope="col">Professional</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Python &amp; XML</th>
+                                <td class="yes"><span aria-hidden="true">&check;</span><span class="sr-only">Supported</span></td>
+                                <td class="yes"><span aria-hidden="true">&check;</span><span class="sr-only">Supported</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">JavaScript &amp; Owl components</th>
+                                <td class="yes"><span aria-hidden="true">&check;*</span><span class="sr-only">Supported with limitations</span></td>
+                                <td class="yes"><span aria-hidden="true">&check;</span><span class="sr-only">Supported</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">SQL &amp; CSS completion</th>
+                                <td class="no"><span aria-hidden="true">&mdash;</span><span class="sr-only">Not supported</span></td>
+                                <td class="yes"><span aria-hidden="true">&check;</span><span class="sr-only">Supported</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="req-note">Works with your existing interpreter and project layout.
+                    * Community's own JavaScript support is thinner than Professional's, and DevKit's
+                    JavaScript and Owl features inherit that limit.</p>
+            </div>
+        </section>
+
+        <!-- ============ PRICING ============ -->
+        <section class="section" id="pricing">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>One plan, every current feature</h2>
+                    <p>No feature tiers to compare. In the current PyCharm release, SQL and CSS support
+                        also requires PyCharm Professional.</p>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="plan-name">Odoo DevKit</div>
+                    <h3>Full License</h3>
+                    <p class="price-note">Priced and billed on JetBrains Marketplace, team plans
+                        included. See the listing for current pricing.</p>
+                    <ul>
+                        <li>Every feature on this page</li>
+                        <li>Updates for the license term</li>
+                        <li>30-day free trial</li>
+                    </ul>
+                    <div class="pricing-actions">
+                        <a class="btn btn-primary btn-block btn-lg" href="https://plugins.jetbrains.com/plugin/35450-odoo-devkit-pro"
+                            target="_blank" rel="noopener">Start Free Trial</a>
+                        <a class="btn btn-ghost btn-block" href="https://plugins.jetbrains.com/plugin/35450-odoo-devkit-pro/pricing"
+                            target="_blank" rel="noopener">View Pricing on JetBrains Marketplace</a>
+                    </div>
+                    <p class="pricing-fine">Install from <b>Settings &rarr; Plugins &rarr; Marketplace</b>
+                        by searching for <b>Odoo DevKit</b>.
+                        <a href="documentation.html#installation">Installation guide</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section class="section" id="faq">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>Good to know</h2>
+                </div>
+
+                <div class="faq">
+                    <div class="faq-item">
+                        <h3>Which IDEs are supported?</h3>
+                        <p>PyCharm Community and Professional 2025.1 or newer (build <code>251</code>+)
+                            are supported today. SQL and CSS need Professional, with its bundled plugin
+                            enabled. JavaScript and Owl work in both editions, within Community's own
+                            more limited JavaScript support.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>What about other IDEs?</h3>
+                        <p>PyCharm is the first supported IDE, not the limit of Odoo DevKit. Additional
+                            IDE integrations are on the roadmap and will be announced individually when
+                            they are ready.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Which Odoo versions are supported?</h3>
+                        <p>Odoo 10 and up. The active version is detected from your source and manifests,
+                            and several versions can share one workspace without clashing.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Does my code ever leave my machine?</h3>
+                        <p>Code analysis and indexing run locally inside your IDE. Odoo DevKit does not
+                            upload your source code. Your IDE or its marketplace may connect to its own
+                            services for licensing and product operation.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Is there a free trial?</h3>
+                        <p>Yes, 30 days through JetBrains Marketplace before you activate a license.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>How do I get support or report a bug?</h3>
+                        <p>Email <a href="mailto:odonexussoft@gmail.com">odonexussoft@gmail.com</a> for
+                            support or bug reports. You can also review known reports on the
+                            <a href="https://github.com/odonexus/odoo-devkit/issues" target="_blank"
+                                rel="noopener">GitHub issue tracker</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="wrap foot-grid">
+            <div class="foot-brand">
+                <img class="logo" src="assets/img/logo.svg" alt="Odoo DevKit" height="18">
+                <span>&copy; 2026 OdoNexus</span>
+            </div>
+            <div class="foot-links">
+                <a href="https://plugins.jetbrains.com/plugin/35450-odoo-devkit-pro" target="_blank" rel="noopener">Marketplace</a>
+                <a href="https://github.com/odonexus/odoo-devkit" target="_blank" rel="noopener">GitHub</a>
+                <a href="documentation.html">Documentation</a>
+                <a href="license.html">License</a>
+                <a href="mailto:odonexussoft@gmail.com">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var editor = document.querySelector('.editor');
+            if (!editor || !('IntersectionObserver' in window)) return;
+
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    editor.classList.toggle('is-paused', !entry.isIntersecting);
+                });
+            }, { threshold: 0.1 });
+
+            observer.observe(editor);
+        })();
+
+        (function () {
+            var sliders = document.querySelectorAll('.shot-slider');
+            if (!sliders.length) return;
+
+            var reduceMotion = window.matchMedia &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            var DRAG_THRESHOLD = 0.18; // fraction of viewport width to trigger a slide change
+            var AXIS_LOCK_PX = 6;      // movement needed before committing to horizontal vs vertical
+
+            // Drag/swipe-enabled carousel: works identically for mouse drag and touch
+            // swipe via the unified Pointer Events API. `viewport` is the element that
+            // receives pointer events; `track` is the flex row that gets translated.
+            function makeCarousel(viewport, track, count, opts) {
+                opts = opts || {};
+                var current = Math.min(Math.max(opts.startIndex || 0, 0), count - 1);
+                var dragging = false;
+                var pointerId = null;
+                var startX = 0;
+                var startY = 0;
+                var deltaX = 0;
+                var axisLocked = null; // 'x' | 'y' | null
+
+                function render(withTransition, dragPx) {
+                    track.style.transition = withTransition && !reduceMotion ?
+                        'transform .2s ease-out' : 'none';
+                    track.style.transform =
+                        'translate3d(calc(' + (-current * 100) + '% + ' + (dragPx || 0) + 'px), 0, 0)';
+                }
+
+                function goTo(index, withTransition) {
+                    current = ((index % count) + count) % count;
+                    render(withTransition !== false);
+                    if (opts.onChange) opts.onChange(current);
+                }
+
+                function next() { goTo(current + 1); }
+                function prev() { goTo(current - 1); }
+
+                function onPointerDown(e) {
+                    if (count < 2 || (e.pointerType === 'mouse' && e.button !== 0)) return;
+                    // Don't engage drag/pointer-capture for a tap anywhere inside the dots row
+                    // (a button, or the small gaps between them) — setPointerCapture on the
+                    // viewport retargets the subsequent synthetic click event to the viewport
+                    // itself, which would silently skip the dot's own click handler, and the
+                    // dots row has its own independent drag-to-scrub handling (see attachDotScrub).
+                    if (e.target.closest('button, .shot-dots, .lightbox-dots')) return;
+                    dragging = true;
+                    axisLocked = null;
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    deltaX = 0;
+                    pointerId = e.pointerId;
+                    viewport.classList.add('is-dragging');
+                    try { viewport.setPointerCapture(pointerId); } catch (err) { /* noop */ }
+                    if (opts.onDragStart) opts.onDragStart();
+                }
+
+                function onPointerMove(e) {
+                    if (!dragging || e.pointerId !== pointerId) return;
+                    var dx = e.clientX - startX;
+                    var dy = e.clientY - startY;
+                    if (axisLocked === null && (Math.abs(dx) > AXIS_LOCK_PX || Math.abs(dy) > AXIS_LOCK_PX)) {
+                        axisLocked = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+                    }
+                    if (axisLocked === 'y') return; // let native vertical page scroll happen
+                    deltaX = dx;
+                    if (axisLocked === 'x') e.preventDefault();
+                    render(false, deltaX);
+                }
+
+                function onPointerUp(e) {
+                    if (!dragging || e.pointerId !== pointerId) return;
+                    dragging = false;
+                    viewport.classList.remove('is-dragging');
+                    try { viewport.releasePointerCapture(pointerId); } catch (err) { /* noop */ }
+                    var width = viewport.getBoundingClientRect().width || 1;
+                    var movedRatio = deltaX / width;
+                    var wasDrag = axisLocked === 'x' && Math.abs(deltaX) > 5;
+                    if (axisLocked === 'x' && Math.abs(movedRatio) > DRAG_THRESHOLD) {
+                        if (movedRatio < 0) next(); else prev();
+                    } else {
+                        render(true);
+                    }
+                    axisLocked = null;
+                    deltaX = 0;
+                    if (opts.onDragEnd) opts.onDragEnd(wasDrag);
+                }
+
+                viewport.addEventListener('pointerdown', onPointerDown);
+                viewport.addEventListener('pointermove', onPointerMove);
+                viewport.addEventListener('pointerup', onPointerUp);
+                viewport.addEventListener('pointercancel', onPointerUp);
+
+                render(false);
+
+                return {
+                    goTo: goTo,
+                    next: next,
+                    prev: prev,
+                    current: function () { return current; },
+                    destroy: function () {
+                        viewport.removeEventListener('pointerdown', onPointerDown);
+                        viewport.removeEventListener('pointermove', onPointerMove);
+                        viewport.removeEventListener('pointerup', onPointerUp);
+                        viewport.removeEventListener('pointercancel', onPointerUp);
+                    }
+                };
+            }
+
+            function buildDots(container, count, onSelect) {
+                container.innerHTML = '';
+                for (var i = 0; i < count; i++) {
+                    (function (index) {
+                        var dot = document.createElement('button');
+                        dot.type = 'button';
+                        dot.setAttribute('aria-label', 'Show image ' + (index + 1) + ' of ' + count);
+                        dot.addEventListener('click', function (e) {
+                            e.stopPropagation();
+                            onSelect(index);
+                        });
+                        container.appendChild(dot);
+                    })(i);
+                }
+            }
+
+            function setActiveDot(container, index) {
+                Array.prototype.forEach.call(container.children, function (dot, i) {
+                    if (dot.tagName !== 'BUTTON') return;
+                    var isActive = i === index;
+                    dot.classList.toggle('is-active', isActive);
+                    if (isActive) dot.setAttribute('aria-current', 'true');
+                    else dot.removeAttribute('aria-current');
+                });
+            }
+
+            function createDotIndicator(container) {
+                var indicator = document.createElement('span');
+                indicator.className = 'dot-indicator';
+                container.appendChild(indicator);
+                // Capture the resting circle size once for transform-only positioning.
+                indicator.__baseSize = indicator.offsetWidth ||
+                    (container.classList.contains('lightbox-dots') ? 10 : 9);
+                return indicator;
+            }
+
+            function dotButtons(container) {
+                return Array.prototype.filter.call(container.children, function (el) {
+                    return el.tagName === 'BUTTON';
+                });
+            }
+
+            function dotCenterX(btn) {
+                return btn.offsetLeft + btn.offsetWidth / 2;
+            }
+
+            function dotIndicatorTransform(left, scale) {
+                return 'translate3d(' + left + 'px, -50%, 0) scaleX(' + scale + ')';
+            }
+
+            // Stretch into a solid pill between the old and new dots, then contract at
+            // the destination. Only transform is animated, so the effect stays on the
+            // compositor and does not shift the dots row's layout.
+            function positionDotIndicator(container, indicator, index) {
+                if (!indicator) return;
+                var buttons = dotButtons(container);
+                var btn = buttons[index];
+                if (!btn) return;
+
+                var size = indicator.__baseSize || indicator.offsetWidth || 9;
+                var targetCenter = dotCenterX(btn);
+                var targetLeft = targetCenter - size / 2;
+                var finalTransform = dotIndicatorTransform(targetLeft, 1);
+                var prevIndex = indicator.__index;
+                indicator.__index = index;
+
+                if (indicator.__motion) {
+                    indicator.__motion.cancel();
+                    indicator.__motion = null;
+                }
+
+                indicator.style.transform = finalTransform;
+                if (reduceMotion || prevIndex === undefined || prevIndex === index || !indicator.animate) return;
+
+                var prevBtn = buttons[prevIndex];
+                var prevCenter = prevBtn ? dotCenterX(prevBtn) : targetCenter;
+                var prevLeft = prevCenter - size / 2;
+                var stretchLeft = Math.min(prevCenter, targetCenter) - size / 2;
+                var stretchScale = (Math.abs(targetCenter - prevCenter) + size) / size;
+
+                indicator.__motion = indicator.animate([
+                    { transform: dotIndicatorTransform(prevLeft, 1), offset: 0 },
+                    { transform: dotIndicatorTransform(stretchLeft, stretchScale), offset: 0.48 },
+                    { transform: finalTransform, offset: 1 }
+                ], {
+                    duration: 200,
+                    easing: 'ease-out'
+                });
+                indicator.__motion.onfinish = function () { indicator.__motion = null; };
+            }
+
+            // Lets the whole dots row act as a mini scrubber: press anywhere on it (mouse
+            // drag or touch swipe, same unified Pointer Events approach as the image
+            // carousel) and drag across the dots to jump straight to whichever one is
+            // under the pointer, animating between them exactly like a click would.
+            function attachDotScrub(container, getButtons, gotoFn, hooks) {
+                hooks = hooks || {};
+                var dragging = false;
+                var pointerId = null;
+
+                function nearestIndex(clientX) {
+                    var buttons = getButtons();
+                    var best = 0;
+                    var bestDist = Infinity;
+                    buttons.forEach(function (btn, i) {
+                        var rect = btn.getBoundingClientRect();
+                        var dist = Math.abs(clientX - (rect.left + rect.width / 2));
+                        if (dist < bestDist) {
+                            bestDist = dist;
+                            best = i;
+                        }
+                    });
+                    return best;
+                }
+
+                function onPointerDown(e) {
+                    if (e.pointerType === 'mouse' && e.button !== 0) return;
+                    dragging = true;
+                    pointerId = e.pointerId;
+                    container.classList.add('is-dragging');
+                    try { container.setPointerCapture(pointerId); } catch (err) { /* noop */ }
+                    if (hooks.onDragStart) hooks.onDragStart();
+                    gotoFn(nearestIndex(e.clientX));
+                }
+
+                function onPointerMove(e) {
+                    if (!dragging || e.pointerId !== pointerId) return;
+                    e.preventDefault();
+                    gotoFn(nearestIndex(e.clientX));
+                }
+
+                function onPointerUp(e) {
+                    if (!dragging || e.pointerId !== pointerId) return;
+                    dragging = false;
+                    container.classList.remove('is-dragging');
+                    try { container.releasePointerCapture(pointerId); } catch (err) { /* noop */ }
+                    if (hooks.onDragEnd) hooks.onDragEnd();
+                }
+
+                container.addEventListener('pointerdown', onPointerDown);
+                container.addEventListener('pointermove', onPointerMove);
+                container.addEventListener('pointerup', onPointerUp);
+                container.addEventListener('pointercancel', onPointerUp);
+                // A drag that started on this container has pointer capture set on it, which
+                // makes the browser retarget the synthetic click afterwards to THIS element —
+                // that click still bubbles up to the slider's own click listener (which opens
+                // the lightbox) unless stopped here. A plain tap on one button is already
+                // covered by that button's own stopPropagation in buildDots.
+                container.addEventListener('click', function (e) { e.stopPropagation(); });
+            }
+
+            /* ---------- shared lightbox gallery (built once, reused by every card) ---------- */
+            var lightbox = document.createElement('dialog');
+            lightbox.className = 'lightbox';
+            lightbox.setAttribute('aria-label', 'Screenshot gallery');
+            lightbox.innerHTML =
+                '<button type="button" class="lightbox-close" aria-label="Close">&times;</button>' +
+                '<button type="button" class="lightbox-nav prev" aria-label="Previous image">&#10094;</button>' +
+                '<div class="lightbox-viewport"><div class="lightbox-track"></div></div>' +
+                '<button type="button" class="lightbox-nav next" aria-label="Next image">&#10095;</button>' +
+                '<div class="lightbox-dots"></div>';
+            document.body.appendChild(lightbox);
+
+            var lightboxCloseBtn = lightbox.querySelector('.lightbox-close');
+            var lightboxPrevBtn = lightbox.querySelector('.lightbox-nav.prev');
+            var lightboxNextBtn = lightbox.querySelector('.lightbox-nav.next');
+            var lightboxViewport = lightbox.querySelector('.lightbox-viewport');
+            var lightboxTrack = lightbox.querySelector('.lightbox-track');
+            var lightboxDots = lightbox.querySelector('.lightbox-dots');
+            var lightboxCarousel = null;
+            var lastFocused = null;
+            var onLightboxClose = null;
+
+            function openGalleryLightbox(sourceImgs, startIndex, onClose) {
+                lightboxTrack.innerHTML = '';
+                sourceImgs.forEach(function (img) {
+                    var clone = document.createElement('img');
+                    clone.src = img.currentSrc || img.src;
+                    clone.alt = img.alt || '';
+                    clone.draggable = false;
+                    lightboxTrack.appendChild(clone);
+                });
+
+                if (lightboxCarousel) lightboxCarousel.destroy();
+
+                var hasMultiple = sourceImgs.length > 1;
+                lightboxPrevBtn.hidden = !hasMultiple;
+                lightboxNextBtn.hidden = !hasMultiple;
+                lightboxDots.hidden = !hasMultiple;
+
+                var indicator = null;
+                if (hasMultiple) {
+                    buildDots(lightboxDots, sourceImgs.length, function (i) { lightboxCarousel.goTo(i); });
+                    indicator = createDotIndicator(lightboxDots);
+                }
+
+                lightboxCarousel = makeCarousel(lightboxViewport, lightboxTrack, sourceImgs.length, {
+                    startIndex: startIndex,
+                    onChange: function (index) {
+                        if (hasMultiple) {
+                            setActiveDot(lightboxDots, index);
+                            positionDotIndicator(lightboxDots, indicator, index);
+                        }
+                    }
+                });
+                onLightboxClose = onClose || null;
+                lastFocused = document.activeElement;
+                lightbox.showModal();
+                lightbox.classList.add('is-open');
+                document.body.style.overflow = 'hidden';
+                if (hasMultiple) {
+                    setActiveDot(lightboxDots, startIndex);
+                    positionDotIndicator(lightboxDots, indicator, startIndex);
+                }
+                lightboxCloseBtn.focus();
+            }
+
+            function closeLightbox() {
+                if (!lightbox.classList.contains('is-open')) return;
+                lightbox.classList.remove('is-open');
+                lightbox.close();
+                document.body.style.overflow = '';
+                if (onLightboxClose) onLightboxClose();
+                onLightboxClose = null;
+                if (lastFocused && lastFocused.focus) lastFocused.focus();
+            }
+
+            lightboxCloseBtn.addEventListener('click', closeLightbox);
+            lightboxPrevBtn.addEventListener('click', function () { if (lightboxCarousel) lightboxCarousel.prev(); });
+            lightboxNextBtn.addEventListener('click', function () { if (lightboxCarousel) lightboxCarousel.next(); });
+            lightbox.addEventListener('click', function (e) {
+                if (e.target === lightbox) closeLightbox();
+            });
+            lightbox.addEventListener('cancel', function (e) {
+                e.preventDefault();
+                closeLightbox();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (!lightbox.classList.contains('is-open')) return;
+                if (e.key === 'ArrowLeft' && lightboxCarousel) lightboxCarousel.prev();
+                else if (e.key === 'ArrowRight' && lightboxCarousel) lightboxCarousel.next();
+            });
+
+            attachDotScrub(lightboxDots, function () {
+                return Array.prototype.filter.call(lightboxDots.children, function (el) {
+                    return el.tagName === 'BUTTON';
+                });
+            }, function (i) { if (lightboxCarousel) lightboxCarousel.goTo(i); });
+
+            /* ---------- one auto-playing, swipeable slider per feature card ---------- */
+            sliders.forEach(function (slider) {
+                var track = slider.querySelector('.shot-track');
+                var imgs = Array.prototype.slice.call(track.querySelectorAll('img'));
+                if (!imgs.length) return;
+
+                var previewAction = slider.querySelector('.preview-action');
+                if (previewAction) {
+                    var featureBlock = slider.closest('.feature-block');
+                    var featureHeading = featureBlock ? featureBlock.querySelector('h3') : null;
+                    var previewLabel = imgs.length > 1 ? 'View gallery' : 'View full size';
+                    previewAction.textContent = previewLabel;
+                    previewAction.setAttribute('aria-label', previewLabel +
+                        (featureHeading ? ': ' + featureHeading.textContent : ''));
+                }
+
+                var timer = null;
+                var suppressClick = false;
+                var dotsEl = null;
+                var dotIndicator = null;
+                var pauseBtn = null;
+                // Reduced-motion users start paused, but can explicitly opt into autoplay.
+                var userPaused = reduceMotion;
+
+                if (imgs.length > 1) {
+                    dotsEl = document.createElement('div');
+                    dotsEl.className = 'shot-dots';
+                    buildDots(dotsEl, imgs.length, function (i) {
+                        carousel.goTo(i);
+                        stop();
+                        start();
+                    });
+                    dotIndicator = createDotIndicator(dotsEl);
+                    slider.appendChild(dotsEl);
+                    setActiveDot(dotsEl, 0);
+                    positionDotIndicator(dotsEl, dotIndicator, 0);
+                    attachDotScrub(dotsEl, function () {
+                        return Array.prototype.filter.call(dotsEl.children, function (el) {
+                            return el.tagName === 'BUTTON';
+                        });
+                    }, function (i) { carousel.goTo(i); }, {
+                        onDragStart: function () { stop(); },
+                        onDragEnd: function () {
+                            if (!lightbox.classList.contains('is-open')) start();
+                        }
+                    });
+
+                    pauseBtn = document.createElement('button');
+                    pauseBtn.type = 'button';
+                    pauseBtn.className = 'shot-pause';
+
+                    function renderPauseButton() {
+                        pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+                        pauseBtn.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+                        pauseBtn.innerHTML = userPaused ?
+                            '<span aria-hidden="true">&#9654;</span>' :
+                            '<span aria-hidden="true">&#10074;&#10074;</span>';
+                    }
+
+                    renderPauseButton();
+                    pauseBtn.addEventListener('click', function (event) {
+                        event.stopPropagation();
+                        userPaused = !userPaused;
+                        renderPauseButton();
+                        if (userPaused) stop();
+                        else start();
+                    });
+                    slider.appendChild(pauseBtn);
+                }
+
+                var carousel = makeCarousel(slider, track, imgs.length, {
+                    onChange: function (index) {
+                        if (dotsEl) {
+                            setActiveDot(dotsEl, index);
+                            positionDotIndicator(dotsEl, dotIndicator, index);
+                        }
+                    },
+                    onDragStart: function () { stop(); },
+                    onDragEnd: function (wasDrag) {
+                        suppressClick = wasDrag;
+                        if (!lightbox.classList.contains('is-open')) start();
+                    }
+                });
+
+                function next() { carousel.next(); }
+
+                function start() {
+                    if (userPaused || imgs.length < 2 || timer) return;
+                    var interval = parseInt(slider.dataset.interval, 10) || 4500;
+                    timer = setInterval(next, interval);
+                }
+
+                function stop() {
+                    if (timer) {
+                        clearInterval(timer);
+                        timer = null;
+                    }
+                }
+
+                slider.addEventListener('click', function () {
+                    if (suppressClick) {
+                        suppressClick = false;
+                        return;
+                    }
+                    stop();
+                    openGalleryLightbox(imgs, carousel.current(), function () {
+                        if (slider.getBoundingClientRect().top < window.innerHeight) start();
+                    });
+                });
+
+                slider.addEventListener('mouseenter', stop);
+                slider.addEventListener('mouseleave', function () {
+                    if (!lightbox.classList.contains('is-open')) start();
+                });
+                slider.addEventListener('focusin', stop);
+                slider.addEventListener('focusout', function (event) {
+                    if (!slider.contains(event.relatedTarget) && !lightbox.classList.contains('is-open')) start();
+                });
+
+                if ('IntersectionObserver' in window) {
+                    var io = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (lightbox.classList.contains('is-open')) return;
+                            if (entry.isIntersecting) start();
+                            else stop();
+                        });
+                    }, { threshold: 0.2 });
+                    io.observe(slider);
+                } else {
+                    start();
+                }
+            });
+        })();
+    </script>
+
+    <script src="assets/js/menu.js"></script>
+
+</body>
+
+</html>

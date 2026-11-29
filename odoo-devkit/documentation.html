@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project setup — Odoo DevKit documentation</title>
+    <meta name="description"
+        content="Set up an Odoo project for Odoo DevKit using project dependencies or Project Structure content roots.">
+    <meta name="theme-color" content="#0a0908">
+    <link rel="canonical" href="https://odonexus.github.io/odoo-devkit/documentation.html">
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/brand.css">
+
+    <style>
+        :root { --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: var(--night); color: var(--paper); font-family: "Schibsted Grotesk", system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        a { color: var(--glow); }
+        code { font-family: var(--mono); font-size: .9em; color: var(--glow); background: rgba(245, 185, 59, .1); border-radius: 5px; padding: 1px 5px; }
+        :focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
+        .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+        .skip-link { position: absolute; left: -999px; }
+        .skip-link:focus { left: 16px; top: 16px; z-index: 100; background: var(--accent); color: var(--on-accent); padding: 8px 14px; border-radius: 999px; }
+        .hero { background: var(--accent); color: var(--on-accent); padding: clamp(48px, 7vw, 112px) 0; }
+        .eyebrow { font-weight: 700; }
+        h1, h2, h3 { text-wrap: balance; }
+        h1 { max-width: 14ch; margin: 12px 0 24px; font-size: clamp(2.75rem, 6vw, 5.5rem); line-height: .98; letter-spacing: -.05em; font-weight: 800; }
+        .lede { max-width: 62ch; margin: 0; font-size: 20px; font-weight: 500; }
+        .jump-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+        .jump-links a { border-radius: 999px; padding: 10px 18px; background: var(--night); color: var(--paper); text-decoration: none; font-size: 15px; font-weight: 700; }
+        .jump-links a:hover { background: var(--ink); }
+        .hero :focus-visible { outline-color: var(--on-accent); }
+        main { padding-bottom: 96px; }
+        .section { padding-top: clamp(56px, 7vw, 96px); }
+        h2 { margin: 0 0 14px; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 800; }
+        h3 { margin: 0; font-size: 20px; line-height: 1.3; }
+        .intro { max-width: 760px; margin: 0; color: var(--soft); }
+        .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+        .choice { padding: 28px; background: var(--ink); border-radius: 20px; }
+        .choice.recommended { background: var(--tint); color: var(--ink); }
+        .choice.recommended p { color: var(--body-ink); }
+        .choice.recommended code { color: var(--ink); background: rgba(0, 0, 0, .07); }
+        .choice.recommended .badge { color: var(--on-accent); background: var(--accent); }
+        .badge { display: inline-block; margin-bottom: 14px; padding: 2px 12px; border-radius: 999px; background: rgba(255, 255, 255, .1); color: var(--glow); font-size: 13px; font-weight: 700; }
+        .choice p { margin: 8px 0 0; color: var(--soft); }
+        .method { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; margin-top: 24px; padding: clamp(24px, 3.5vw, 48px); background: var(--ink); border-radius: 24px; }
+        .method:first-of-type { margin-top: 64px; }
+        .method-label { color: var(--accent); font-weight: 700; font-size: 15px; }
+        .method-label strong { display: block; margin-top: 8px; color: var(--paper); font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
+        .method-content > p { margin: 0 0 20px; color: var(--soft); }
+        .path { display: inline-flex; flex-wrap: wrap; gap: 7px; align-items: center; margin: 4px 0 24px; padding: 10px 16px; background: var(--night); border-radius: 12px; font-family: var(--mono); font-size: 14px; }
+        .path span { color: #a89d86; }
+        .intro + ol.steps { margin-top: 24px; }
+        ol.steps { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: steps; }
+        ol.steps li { position: relative; min-height: 32px; padding-left: 50px; color: var(--soft); }
+        ol.steps li::before { counter-increment: steps; content: counter(steps); position: absolute; left: 0; top: 0; width: 30px; height: 30px; display: grid; place-items: center; color: var(--on-accent); background: var(--accent); font-size: 14px; font-weight: 800; border-radius: 50%; }
+        .note { margin-top: 28px; padding: 18px 20px; background: var(--night); border-radius: 14px; color: var(--soft); }
+        .note strong { color: var(--paper); }
+        .screenshot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+        .screenshot { margin: 0; overflow: hidden; background: var(--night); border-radius: 14px; }
+        .screenshot a { display: block; line-height: 0; }
+        .screenshot img { display: block; width: 100%; height: auto; transition: transform .2s ease; }
+        .screenshot a:hover img { transform: scale(1.015); }
+        .screenshot figcaption { padding: 12px 16px 14px; color: var(--soft); font-size: 14px; line-height: 1.45; }
+        .checklist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+        .check { padding: 22px; background: var(--ink); border-radius: 18px; }
+        .check::before { content: "✓"; color: var(--accent); font-weight: 800; }
+        .check h3 { display: inline; margin-left: 8px; font-size: 17px; }
+        .check p { margin: 10px 0 0; color: var(--soft); font-size: 15px; }
+        .troubleshooting { margin-top: 56px; padding: clamp(24px, 3.5vw, 40px); background: var(--ink); border-radius: 24px; }
+        .troubleshooting h2 { font-size: 28px; }
+        .troubleshooting ul { margin: 16px 0 0; padding-left: 20px; color: var(--soft); }
+        .troubleshooting li + li { margin-top: 9px; }
+        footer { background: var(--tint); color: var(--ink); }
+        .foot { min-height: 120px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 14px; color: var(--body-ink); }
+        .foot-brand { display: flex; align-items: center; gap: 12px; }
+        .foot-brand img { height: 18px; filter: brightness(.55); }
+        .foot-links { display: flex; flex-wrap: wrap; gap: 20px; }
+        .foot-links a { color: var(--ink); font-weight: 700; text-decoration: none; }
+        .foot-links a:hover { text-decoration: underline; text-underline-offset: .3em; }
+        footer :focus-visible { outline-color: var(--ink); }
+        @media (max-width: 720px) { .choice-grid, .checklist, .screenshot-grid { grid-template-columns: 1fr; } .method { grid-template-columns: 1fr; gap: 20px; } .foot { padding-top: 28px; padding-bottom: 28px; flex-direction: column; align-items: flex-start; } }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="global is-sticky">
+      <div class="global-in">
+        <a class="global-mark" href="/"><img src="/assets/icon.svg" alt="OdoNexus" width="177" height="24"></a>
+        <nav class="global-links" aria-label="OdoNexus">
+          <a href="/">Home</a>
+          <details class="global-menu">
+            <summary>Addons</summary>
+            <ul>
+              <li><a href="/ai/"><strong>AI</strong><span>Chat, files, website, live chat and shop</span></a></li>
+              <li><a href="https://apps.odoo.com/apps/modules/browse?author=OdoNexus" target="_blank" rel="noopener"><strong>Odoo Apps</strong><span>All OdoNexus addons in the store</span></a></li>
+              <li class="soon">More categories are on the way.</li>
+            </ul>
+          </details>
+          <details class="global-menu is-current">
+            <summary>Odoo DevKit</summary>
+            <ul>
+              <li><a href="./">Overview</a></li>
+              <li><a href="./#features">Features</a></li>
+              <li><a href="./#requirements">Requirements</a></li>
+              <li><a href="documentation.html" aria-current="page">Documentation</a></li>
+              <li><a href="https://plugins.jetbrains.com/plugin/35450-odoo-devkit-pro/pricing" target="_blank" rel="noopener">Pricing</a></li>
+              <li><a href="./#faq">FAQ</a></li>
+              <li><a href="https://github.com/odonexus/odoo-devkit" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+          </details>
+        </nav>
+        <a class="global-cta" href="https://plugins.jetbrains.com/plugin/35450-odoo-devkit-pro" target="_blank" rel="noopener">Get DevKit</a>
+      </div>
+    </header>
+
+    <main id="main">
+        <section class="hero">
+            <div class="wrap">
+                <div class="eyebrow">Documentation · Project setup</div>
+                <h1>Point DevKit at the right Odoo source.</h1>
+                <p class="lede">DevKit uses your project structure to connect each custom-addon folder to its matching Odoo core. This lets it resolve the correct version, core models and addon dependencies while you work.</p>
+                <div class="jump-links">
+                    <a href="#installation">Installation</a>
+                    <a href="#content-roots">Content roots</a>
+                    <a href="#dependencies">Project dependencies</a>
+                    <a href="#check">Check your setup</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap">
+            <section class="section" id="installation" aria-labelledby="installation-heading">
+                <h2 id="installation-heading">Install Odoo DevKit</h2>
+                <p class="intro">The current release supports PyCharm 2026.2 (build <code>262.*</code>).
+                    Get the plugin, start a trial, or view current pricing on
+                    <a href="https://plugins.jetbrains.com/plugin/35450-odoo-devkit-pro" target="_blank" rel="noopener">JetBrains Marketplace</a>.</p>
+                <ol class="steps">
+                    <li>Open <strong>Settings &rarr; Plugins &rarr; Marketplace</strong> in PyCharm.</li>
+                    <li>Search for <strong>Odoo DevKit</strong>, select the plugin, and click <strong>Install</strong>.
+                        Restart the IDE if prompted.</li>
+                    <li>Follow the IDE's activation prompts to start a trial or activate your license,
+                        then connect your Odoo source using one of the methods below.</li>
+                </ol>
+            </section>
+
+            <section class="section" aria-labelledby="choose-heading">
+                <h2 id="choose-heading">Choose one connection method</h2>
+                <p class="intro">Both methods work. For most workspaces, open each Odoo core as a project and add its custom addons as content roots. Use a project dependency only when the projects must remain separate.</p>
+                <div class="choice-grid">
+                    <article class="choice recommended">
+                        <span class="badge">Recommended</span>
+                        <h3>Project Structure content roots</h3>
+                        <p>Open an Odoo core as a project, then attach the custom-addon folder for that version in Project Structure.</p>
+                    </article>
+                    <article class="choice">
+                        <span class="badge">Alternative</span>
+                        <h3>Project dependencies</h3>
+                        <p>Keep each Odoo version as its own project and make the custom-addon project depend on the matching Odoo project.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="method" id="content-roots" aria-labelledby="content-roots-heading">
+                <div class="method-label">Recommended<strong id="content-roots-heading">Content roots</strong></div>
+                <div class="method-content">
+                    <p>Open the matching Odoo core as a project. Its folder is already its own content root; you only add the custom-addon folder for that Odoo version.</p>
+                    <div class="path">Settings <span>›</span> Project: &lt;your project&gt; <span>›</span> Project Structure</div>
+                    <ol class="steps">
+                        <li>Open the matching Odoo core as a project—for example, <code>D:\Odoo\odoo-19</code>. The core folder is added automatically as that project's content root.</li>
+                        <li>Open <strong>Settings</strong> → <strong>Project Structure</strong>, then select that Odoo project from the list.</li>
+                        <li>Click <strong>Add Content Root</strong> and select its custom-addon folder—for example, <code>D:\Odoo\my-addons-19</code>.</li>
+                        <li>Click <strong>Apply</strong> or <strong>OK</strong> and let the IDE finish indexing.</li>
+                    </ol>
+                    <div class="note"><strong>For another version, repeat per core.</strong> Open the other Odoo core and choose <strong>Attach</strong>, then select that project in <strong>Project Structure</strong> and add only its matching custom-addon folder. Do not add one Odoo core as the content root of another.</div>
+                    <div class="screenshot-grid">
+                        <figure class="screenshot">
+                            <a href="assets/img/documentation/setup/project_structure_setting.png" target="_blank" rel="noopener" aria-label="Open the Project Structure setup screenshot at full size">
+                                <img src="assets/img/documentation/setup/project_structure_setting.png" alt="Project Structure showing the odoo-19 project and its my-addons-19 content root" loading="lazy">
+                            </a>
+                            <figcaption>Select the Odoo project, then add only the custom-addon directory as its content root.</figcaption>
+                        </figure>
+                        <figure class="screenshot">
+                            <a href="assets/img/documentation/setup/project_structure_view.png" target="_blank" rel="noopener" aria-label="Open the Project view screenshot at full size">
+                                <img src="assets/img/documentation/setup/project_structure_view.png" alt="Project view with separate odoo-18 and odoo-19 projects, each with its custom addons" loading="lazy">
+                            </a>
+                            <figcaption>Each attached Odoo version keeps its own core and matching addon folder together.</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
+            <section class="method" id="dependencies" aria-labelledby="dependencies-heading">
+                <div class="method-label">Alternative<strong id="dependencies-heading">Project dependencies</strong></div>
+                <div class="method-content">
+                    <p>Use this setup when your custom addons and Odoo source are opened as separate projects. It is useful when a workspace contains several Odoo versions.</p>
+                    <div class="path">Settings <span>›</span> Project: &lt;your project&gt; <span>›</span> Project Dependencies</div>
+                    <ol class="steps">
+                        <li>Open both the custom-addon project and the Odoo source project in the same IDE window.</li>
+                        <li>Open <strong>Settings</strong>, select the custom-addon project, then open <strong>Project Dependencies</strong>.</li>
+                        <li>Enable the Odoo project that this addon targets—for example, let <code>my-addons-18</code> depend on <code>odoo-18</code>.</li>
+                        <li>Click <strong>Apply</strong> or <strong>OK</strong> and wait for indexing to complete.</li>
+                    </ol>
+                    <div class="note"><strong>One version per dependency.</strong> If you work with several Odoo checkouts, connect each custom-addon project only to the checkout it is built for. DevKit then keeps version-specific analysis separate.</div>
+                    <div class="screenshot-grid">
+                        <figure class="screenshot">
+                            <a href="assets/img/documentation/setup/project_depends_setting.png" target="_blank" rel="noopener" aria-label="Open the Project Dependencies setup screenshot at full size">
+                                <img src="assets/img/documentation/setup/project_depends_setting.png" alt="Project Dependencies settings showing an addon project linked to an Odoo project" loading="lazy">
+                            </a>
+                            <figcaption>Select the custom-addon project and enable the Odoo project it depends on.</figcaption>
+                        </figure>
+                        <figure class="screenshot">
+                            <a href="assets/img/documentation/setup/project_depends_view.png" target="_blank" rel="noopener" aria-label="Open the Project Dependencies view screenshot at full size">
+                                <img src="assets/img/documentation/setup/project_depends_view.png" alt="Project view showing Odoo cores and custom-addon projects as separate top-level projects" loading="lazy">
+                            </a>
+                            <figcaption>With dependencies, each core and custom-addon directory remains a separate project.</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="check" aria-labelledby="check-heading">
+                <h2 id="check-heading">Check your setup</h2>
+                <p class="intro">After the IDE finishes indexing, DevKit should be able to follow the connection from an addon to the intended Odoo source.</p>
+                <div class="checklist">
+                    <div class="check"><h3>One intended checkout</h3><p>Each addon is linked to the Odoo version it actually runs against.</p></div>
+                    <div class="check"><h3>Launcher is visible</h3><p>Each Odoo core project includes <code>odoo-bin</code> or <code>setup/odoo</code>.</p></div>
+                    <div class="check"><h3>Indexing is complete</h3><p>Wait for the IDE before checking completion, navigation or run actions.</p></div>
+                </div>
+                <div class="troubleshooting">
+                    <h2>Troubleshooting</h2>
+                    <ul>
+                        <li>If DevKit cannot find the Odoo source, make sure its core was opened or attached as a project, rather than added under a different Odoo project.</li>
+                        <li>If it detects the wrong version, ensure the selected Odoo project has only its matching custom-addon folder as a content root.</li>
+                        <li>If a new connection is not recognized immediately, wait for indexing to finish, then reopen the file from the addon.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap foot">
+            <div class="foot-brand"><img src="assets/img/logo.svg" alt="Odoo DevKit" height="18"><span>&copy; 2026 OdoNexus</span></div>
+            <div class="foot-links">
+                <a href="index.html">Home</a>
+                <a href="license.html">License</a>
+                <a href="mailto:odonexussoft@gmail.com">Contact</a>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/menu.js"></script>
+
+</body>
+
+</html>
